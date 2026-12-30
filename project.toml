@@ -1,0 +1,55 @@
+schema_version = 1
+
+[publish]
+enabled = true
+
+[project]
+progress = 100
+status = "released"
+
+[display]
+featured = false
+order = 8
+
+# Content of the project page on pamod.dev
+[page]
+tagline = "A Telegram bot that downloads media from links and uploads it to your chats"
+highlights = [
+  "Single links, text files of links, or numbered patterns",
+  "Uploads to every chat you configure",
+  "Progress updates in the chat every 10 seconds",
+  "MongoDB, with SQLite as the fallback",
+]
+
+[[page.tabs]]
+title = "Getting started"
+body = """
+1. Copy `.env.sample` to `.env` and add your bot token and chat IDs
+2. Start the bot
+
+```bash
+python __main__.py
+```
+
+3. Send it a link, or a text file with one link per line
+"""
+
+[[page.tabs]]
+title = "Features"
+body = """
+- Queues a single link as soon as you send it
+- Expands patterns such as `https://example.com/{n}/2.mp4 1-100` into many links
+- Shows a progress bar, the current and next item, and the last error
+- Uploads each item to every configured chat
+- Skips files over the size limit, which stays under Telegram's 50 MB upload limit
+"""
+
+[[page.tabs]]
+title = "Commands"
+body = """
+- `/start` shows the supported input formats
+- `/help` shows all commands
+- `/status` shows the queue
+- `/skip` or `/remove_current` removes the item in progress
+- `/cancel` removes the current and queued items
+"""
